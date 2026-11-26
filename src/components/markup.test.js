@@ -54,3 +54,11 @@ test('the article page uses the detail frame, the article body language and no o
   assert.ok(page.includes('lang={lang}'));
   assert.ok(!page.includes('Navbar') && !page.includes('Footer'));
 });
+
+test('the project page uses the detail frame and the shared meta line, not the old navbar', () => {
+  const page = read('../pages/projects/[slug].astro');
+  assert.ok(page.includes('DetailLayout') && page.includes('PageBar'));
+  assert.ok(page.includes('metaLine('));
+  assert.ok(page.includes('type="article"'));
+  assert.ok(!page.includes('Navbar') && !page.includes('Footer'));
+});
