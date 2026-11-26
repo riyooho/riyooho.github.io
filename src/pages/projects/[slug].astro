@@ -42,7 +42,7 @@ const hasDeck = Boolean(slides?.length);
       )}
     </header>
 
-    {hasDeck ? <DeckViewer slides={slides} /> : (<>
+    {hasDeck ? <main><DeckViewer slides={slides} /></main> : (<>
     {shownMetrics.length > 0 && (
       <ul class="metrics">
         {shownMetrics.map((m) => <li><b>{m.value}</b><span>{m.label}</span></li>)}

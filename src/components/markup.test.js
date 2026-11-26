@@ -80,3 +80,29 @@ test('problem and result note labels are readable text on white (4.5:1)', () => 
     assert.ok(ratio(colour, '#FFFFFF') >= 4.5, `${selector} ${colour} is ${ratio(colour, '#FFFFFF').toFixed(2)}`);
   }
 });
+
+// Review fixes: reduced motion, long headings, and the main landmark on deck pages.
+const detail = read('../styles/detail.css');
+const rule = (selector) => {
+  const start = detail.indexOf(selector + '{');
+  return start < 0 ? '' : detail.slice(start, detail.indexOf('}', start));
+};
+
+test('reduced motion switches the deck transitions off after the viewer rules, with the same specificity', () => {
+  const reduce = detail.lastIndexOf('@media (prefers-reduced-motion:reduce)');
+  const viewer = detail.indexOf('html.js .slide{position:absolute');
+  assert.ok(reduce > viewer && viewer > 0, 'the reduce block must come after the viewer rules');
+  const block = detail.slice(reduce);
+  assert.ok(block.includes('html.js .slide') && block.includes('html.js .prog i'));
+});
+
+test('a very long heading word cannot widen the page', () => {
+  assert.match(rule('.page'), /grid-template-columns:minmax\(0,1fr\)/);
+  assert.match(rule('.article h1'), /overflow-wrap:anywhere/);
+  assert.match(rule('.head h1'), /overflow-wrap:anywhere/);
+});
+
+test('deck pages have a main landmark around the deck', () => {
+  const page = read('../pages/projects/[slug].astro');
+  assert.match(page, /<main[^>]*>\s*<DeckViewer/);
+});
