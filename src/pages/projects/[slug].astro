@@ -22,7 +22,7 @@ const hasDeck = Boolean(slides?.length);
 ---
 
 <DetailLayout title={`${title} | Case study | Wahyu Satrio Nugroho`} description={description} type="article">
-  <div class="page">
+  <div class={hasDeck ? 'page deck-page' : 'page'}>
     <PageBar />
 
     <header class="box head">

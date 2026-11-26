@@ -59,3 +59,32 @@
 .n.problem small{color:#C23A08}
 .n.result small{color:#2E4BD8}
 @media print{.js-only,.zone{display:none!important}.slide{break-inside:avoid}}
+/* deck: viewer layout, only with JavaScript on a large screen */
+@media (prefers-reduced-motion:reduce){.slide,.prog i{transition:none}}
+@media (min-width:900px) and (min-height:560px){
+  html.js .deck-page{height:100dvh;grid-template-rows:auto auto minmax(0,1fr);align-content:stretch}
+  html.js .head .js-only{display:inline-flex}
+  html.js .deck{grid-template-rows:minmax(0,1fr) auto auto;min-height:0;position:relative}
+  html.js .deck-slides{display:block;position:relative;min-height:0}
+  html.js .slide{position:absolute;inset:0;grid-template-columns:minmax(0,1fr) clamp(260px,24vw,340px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+  html.js .slide.on{opacity:1;visibility:visible}
+  html.js .stagebox{display:grid;place-items:center;min-height:0;container-type:size}
+  html.js .deck-stage{width:min(100cqw,calc(100cqh * 16 / 9))}
+  html.js .notes{min-height:0;overflow:auto}
+  html.js .zone{display:block;position:absolute;top:0;bottom:0;width:14%;border:0;background:none;padding:0;z-index:2}
+  html.js .zone.l{left:0;cursor:w-resize}
+  html.js .zone.r{right:0;cursor:e-resize}
+  html.js .prog{display:block;height:4px;background:#7A88B3;border-radius:2px;overflow:hidden}
+  html.js .prog i{display:block;height:100%;background:var(--ink);transition:width .3s}
+  html.js .film{display:flex;gap:var(--g)}
+  html.js .film button{flex:1;min-width:0;text-align:left;border:1px solid #7A88B3;background:#fff;border-radius:8px;padding:6px 8px;display:flex;gap:8px;align-items:center;font:inherit;font-size:.85em}
+  html.js .film button:hover{border-color:var(--ink)}
+  html.js .film button[aria-current=true]{border:2px solid var(--blue);padding:5px 7px}
+  html.js .film em{font-style:normal;font-weight:800;color:var(--mid)}
+  html.js .film button[aria-current=true] em{color:var(--blue)}
+  html.js .film span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  html.js .ov:not([hidden]){display:grid;grid-row:1;grid-column:1;z-index:5;background:#fff;border:1px solid #DCE3F1;border-radius:10px;padding:var(--g);grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start;overflow:auto}
+  html.js .ov button{border:1px solid #7A88B3;background:#fff;border-radius:8px;padding:8px;text-align:left;font:inherit;font-size:.85em}
+  html.js .ov button:hover{border-color:var(--ink)}
+  html.js .ov .t{aspect-ratio:16/9;background:var(--soft);border-radius:4px;display:grid;place-items:center;font-weight:800;color:var(--mid);margin-bottom:6px}
+}

@@ -25,7 +25,7 @@ const total = slides.length;
   <div class="deck-slides">
     {slides.map((slide, i) => (
       <article
-        class="slide"
+        class={i === 0 ? 'slide on' : 'slide'}
         id={`slide-${i + 1}`}
         data-index={i}
         aria-roledescription="slide"
@@ -79,3 +79,9 @@ const total = slides.length;
 
   <div class="sr" role="status" id="deck-say"></div>
 </section>
+
+<script>
+  import { initDeck } from '../scripts/deck.js';
+  const root = document.getElementById('deck');
+  if (root) initDeck(root);
+</script>
