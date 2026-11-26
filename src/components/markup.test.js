@@ -35,3 +35,14 @@ test('list numerals are readable text (4.5:1)', () => {
 test('a long project description cannot push the case study line out of the slide', () => {
   assert.match(body('.sl .meta'), /-webkit-line-clamp:2/);
 });
+
+test('the detail frame links home, projects, writing and contact and has no live region', () => {
+  const bar = read('./PageBar.astro');
+  for (const href of ['href="/"', 'href="/projects/"', 'href="/blog/"', 'href="/contact/"']) {
+    assert.ok(bar.includes(href), `PageBar is missing ${href}`);
+  }
+  assert.ok(!bar.includes('aria-live'));
+  const layout = read('../layouts/DetailLayout.astro');
+  assert.ok(layout.includes('dashboard.css') && layout.includes('detail.css'));
+  assert.ok(!layout.includes('global.css'), 'detail pages must not load the old Tailwind stylesheet');
+});
