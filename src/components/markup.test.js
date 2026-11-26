@@ -46,3 +46,11 @@ test('the detail frame links home, projects, writing and contact and has no live
   assert.ok(layout.includes('dashboard.css') && layout.includes('detail.css'));
   assert.ok(!layout.includes('global.css'), 'detail pages must not load the old Tailwind stylesheet');
 });
+
+test('the article page uses the detail frame, the article body language and no old navbar', () => {
+  const page = read('../pages/blog/[slug].astro');
+  assert.ok(page.includes('DetailLayout') && page.includes('PageBar'));
+  assert.ok(page.includes('type="article"'), 'Head reads the prop "type", not "ogType"');
+  assert.ok(page.includes('lang={lang}'));
+  assert.ok(!page.includes('Navbar') && !page.includes('Footer'));
+});
