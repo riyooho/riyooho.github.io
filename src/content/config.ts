@@ -1,4 +1,5 @@
 import { defineCollection, z } from 'astro:content';
+import { deckFields } from '../lib/deck-schema.js';
 
 const projects = defineCollection({
   type: 'content',
@@ -17,6 +18,7 @@ const projects = defineCollection({
     demo:        z.string().optional(),
     featured:    z.boolean().default(false),
     cover:       z.string().optional(),
+    ...deckFields(z),
   }),
 });
 
@@ -30,6 +32,7 @@ const blog = defineCollection({
     tags:        z.array(z.string()),
     readingTime: z.number(),
     featured:    z.boolean().default(false),
+    lang:        z.string().default('en'),
   }),
 });
 
