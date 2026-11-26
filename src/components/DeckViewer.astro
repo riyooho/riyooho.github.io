@@ -1,0 +1,81 @@
+---
+// The project deck. One server-rendered DOM: stacked slides (image, then notes) by default;
+// src/scripts/deck.js turns it into a one-screen viewer on large screens.
+// Class and id names here are a contract with deck.js and detail.css.
+interface Note {
+  label: string;
+  text: string;
+  tone?: 'problem' | 'result';
+}
+interface Slide {
+  image: string;
+  alt: string;
+  title: string;
+  notes: Note[];
+}
+interface Props {
+  slides: Slide[];
+}
+
+const { slides } = Astro.props;
+const total = slides.length;
+---
+
+<section class="deck" id="deck" aria-label="Project deck" aria-roledescription="slide deck">
+  <div class="deck-slides">
+    {slides.map((slide, i) => (
+      <article
+        class="slide"
+        id={`slide-${i + 1}`}
+        data-index={i}
+        aria-roledescription="slide"
+        aria-label={`${i + 1} of ${total}: ${slide.title}`}
+      >
+        <div class="stagebox box">
+          <figure class="deck-stage">
+            <img
+              src={slide.image}
+              alt={slide.alt}
+              width="1600"
+              height="900"
+              loading={i === 0 ? undefined : 'lazy'}
+              fetchpriority={i === 0 ? 'high' : undefined}
+            />
+            <button class="zone l" type="button" tabindex="-1" aria-hidden="true"></button>
+            <button class="zone r" type="button" tabindex="-1" aria-hidden="true"></button>
+          </figure>
+        </div>
+        <aside class="notes box" aria-label={`Notes for slide ${i + 1}`}>
+          <h2><i aria-hidden="true"></i>My notes</h2>
+          {slide.notes.map((note) => (
+            <div class={`n ${note.tone ?? ''}`.trim()}>
+              <small>{note.label}</small>
+              <p>{note.text}</p>
+            </div>
+          ))}
+        </aside>
+      </article>
+    ))}
+  </div>
+
+  <div class="prog js-only" aria-hidden="true"><i></i></div>
+
+  <div class="film js-only">
+    {slides.map((slide, i) => (
+      <button type="button" data-i={i} aria-label={`Slide ${i + 1}: ${slide.title}`}>
+        <em>{i + 1}</em><span>{slide.title}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="ov js-only" id="deck-ov" hidden>
+    {slides.map((slide, i) => (
+      <button type="button" data-i={i}>
+        <div class="t">{i + 1}</div>
+        <b>{slide.title}</b>
+      </button>
+    ))}
+  </div>
+
+  <div class="sr" role="status" id="deck-say"></div>
+</section>

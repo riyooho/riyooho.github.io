@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import DetailLayout from '../../layouts/DetailLayout.astro';
 import PageBar from '../../components/PageBar.astro';
+import DeckViewer from '../../components/DeckViewer.astro';
 import { metaLine } from '../../lib/deck.js';
 
 export async function getStaticPaths() {
@@ -14,9 +15,10 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await project.render();
-const { title, category, description, stack, metrics, demo, year, role, anonymized } = project.data;
+const { title, category, description, stack, metrics, demo, year, role, anonymized, slides, pdf } = project.data;
 const meta = metaLine({ year, role, anonymized });
 const shownMetrics = metrics.filter((m) => m.value && m.label);
+const hasDeck = Boolean(slides?.length);
 ---
 
 <DetailLayout title={`${title} | Case study | Wahyu Satrio Nugroho`} description={description} type="article">
@@ -31,8 +33,16 @@ const shownMetrics = metrics.filter((m) => m.value && m.label);
         <p class="lead">{description}</p>
         {stack.length > 0 && <ul class="tags">{stack.map((tech) => <li>{tech}</li>)}</ul>}
       </div>
+      {hasDeck && (
+        <div class="acts">
+          <button id="deck-overview" type="button" class="btn js-only">Overview <small>Esc</small></button>
+          <button id="deck-copy" type="button" class="btn js-only">Copy link to this slide</button>
+          {pdf ? <a class="btn" href={pdf} download>PDF</a> : <span class="btn off" aria-disabled="true" title="PDF not available yet">PDF coming soon</span>}
+        </div>
+      )}
     </header>
 
+    {hasDeck ? <DeckViewer slides={slides} /> : (<>
     {shownMetrics.length > 0 && (
       <ul class="metrics">
         {shownMetrics.map((m) => <li><b>{m.value}</b><span>{m.label}</span></li>)}
@@ -46,5 +56,6 @@ const shownMetrics = metrics.filter((m) => m.value && m.label);
         <a class="btn" href="/contact/">Discuss a similar project</a>
       </div>
     </main>
+    </>)}
   </div>
 </DetailLayout>

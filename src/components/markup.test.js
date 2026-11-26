@@ -62,3 +62,21 @@ test('the project page uses the detail frame and the shared meta line, not the o
   assert.ok(page.includes('type="article"'));
   assert.ok(!page.includes('Navbar') && !page.includes('Footer'));
 });
+
+test('the deck has a status region and no previous, next, play or pause button', () => {
+  const deck = read('./DeckViewer.astro');
+  assert.ok(deck.includes('role="status"'));
+  assert.ok(!deck.includes('aria-live'));
+  assert.ok(!/aria-label="[^"]*(next|previous|prev|play|pause)/i.test(deck));
+});
+
+test('problem and result note labels are readable text on white (4.5:1)', () => {
+  const css = read('../styles/detail.css');
+  for (const selector of ['.n.problem small', '.n.result small']) {
+    const start = css.indexOf(selector + '{');
+    assert.ok(start >= 0, `${selector} has no rule`);
+    const colour = css.slice(start, css.indexOf('}', start)).match(/color:(#[0-9a-f]{6})/i)?.[1];
+    assert.ok(colour, `${selector} needs an explicit hex colour`);
+    assert.ok(ratio(colour, '#FFFFFF') >= 4.5, `${selector} ${colour} is ${ratio(colour, '#FFFFFF').toFixed(2)}`);
+  }
+});
