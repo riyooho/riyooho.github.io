@@ -42,3 +42,20 @@
 .metrics b{display:block;font-size:clamp(24px,2.6vw,40px);font-weight:800;color:var(--blue);letter-spacing:-.03em;overflow-wrap:anywhere}
 .metrics span{color:var(--mid);font-size:.9em}
 .head .tags{margin:10px 0 0}
+/* deck: stacked layout (no JavaScript, narrow screens, print). The viewer layout is added on top of this. */
+.deck,.deck-slides{display:grid;gap:var(--g)}
+.slide{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--g)}
+.stagebox{padding:var(--g)}
+.deck-stage{margin:0;position:relative;width:100%;aspect-ratio:16/9;background:var(--soft);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.deck-stage img{display:block;width:100%;height:100%;object-fit:contain}
+.zone{display:none}
+.js-only{display:none}
+.notes{gap:10px}
+.notes h2{font-size:1em;font-weight:600;display:flex;align-items:center;gap:8px;margin:0}
+.notes h2 i{width:8px;height:8px;background:var(--blue);display:inline-block}
+.n{border-top:1px solid var(--line);padding-top:8px}
+.n p{margin:0}
+.n small{display:block;font-weight:600;color:var(--mid);font-size:.82em}
+.n.problem small{color:#C23A08}
+.n.result small{color:#2E4BD8}
+@media print{.js-only,.zone{display:none!important}.slide{break-inside:avoid}}
