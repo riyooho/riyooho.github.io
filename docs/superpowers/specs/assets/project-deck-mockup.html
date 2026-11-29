@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project deck mockup | Wahyu Satrio Nugroho</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;800&display=swap');
+:root{--bg:#EBF0F8;--card:#fff;--ink:#10183F;--blue:#2E4BD8;--hot:#D8420B;--mid:#4B557F;--line:#C9D2E6;--soft:#E3E9F6;--zone:#FCE9E2;--g:clamp(10px,1vw,16px)}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:clamp(14px,.92vw,16px)/1.45 'Schibsted Grotesk',sans-serif}
+a,button{cursor:pointer;color:inherit}:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+h1,h2,h3,p{margin:0}
+.page{height:100dvh;padding:var(--g);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:var(--g)}
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:.92em}.bar a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}.bar a:hover{text-decoration:underline}.bar nav{display:flex;gap:18px}
+.mock{background:#FFF3C4;border:1px solid #D9B93A;border-radius:6px;padding:3px 10px;font-size:.82em;color:#5B4A00}
+.box{background:var(--card);border:1px solid #DCE3F1;border-radius:10px;padding:clamp(12px,1.2vw,20px);min-height:0}
+.head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.tag{font-size:.85em;font-weight:600;color:var(--blue);background:#E6EBFF;padding:3px 9px;border-radius:6px}
+.head h1{font-size:clamp(20px,1.9vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-top:6px}.head small{color:var(--mid)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.btn{min-height:36px;padding:6px 14px;border:1px solid #7A88B3;border-radius:8px;background:#fff;font:600 1em 'Schibsted Grotesk',sans-serif;display:inline-flex;align-items:center;gap:6px;text-decoration:none}.btn:hover{background:var(--soft);border-color:var(--ink)}.btn.off{border-style:dashed;color:var(--mid);cursor:not-allowed}.btn.off:hover{background:#fff;border-color:#7A88B3}
+.main{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,24vw,340px);gap:var(--g);min-height:0}
+.stagebox{display:grid;place-items:center;min-height:0;position:relative;padding:var(--g)}
+.stage{position:relative;width:100%;max-width:calc((100dvh - 290px)*16/9);aspect-ratio:16/9;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;container-type:inline-size}
+.zone{position:absolute;top:0;bottom:0;width:14%;border:0;background:none;z-index:2;padding:0}.zone.l{left:0;cursor:w-resize}.zone.r{right:0;cursor:e-resize}
+.slide{position:absolute;inset:0;padding:5cqw 6cqw;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.slide.on{opacity:1;visibility:visible}
+.slide .k{font-size:1.7cqw;font-weight:600;color:var(--blue)}.slide h2{font-size:3.6cqw;font-weight:800;letter-spacing:-.03em;line-height:1.12;margin-top:1.2cqw;max-width:26em}
+.slide .lab{font-size:1.5cqw;color:var(--mid);margin-top:auto}
+.ex{position:absolute;right:1.6cqw;top:1.4cqw;font-size:1.3cqw;color:var(--mid);background:var(--soft);padding:.3cqw 1cqw;border-radius:1cqw}
+.sqg{display:grid;gap:.5cqw}.sqg i{display:block;aspect-ratio:1;background:var(--blue)}.sqg i.h{background:var(--hot)}
+.big{font-size:9cqw;font-weight:800;color:var(--hot);letter-spacing:-.05em;line-height:1}
+.brow{display:grid;grid-template-columns:12cqw 1fr;align-items:center;gap:1.5cqw;font-size:1.8cqw;margin-top:1.1cqw}.brow b{display:block;height:2.6cqw;background:var(--line);border-radius:.4cqw}.brow.hi b{background:var(--hot)}
+.dash{margin-top:2cqw;display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:12cqw 9cqw;gap:1cqw;flex:1}.dash div{border:1px solid var(--line);border-radius:.8cqw;background:var(--soft);display:grid;place-items:center;font-size:1.4cqw;color:var(--mid);text-align:center;padding:.5cqw}
+.met{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin-top:3cqw}.met div{background:#E6EBFF;border-radius:1cqw;padding:2cqw}.met b{display:block;font-size:4.6cqw;color:var(--blue);font-weight:800;letter-spacing:-.04em}.met span{font-size:1.7cqw;color:var(--mid)}
+.prog{height:4px;background:var(--line);border-radius:2px;margin-top:10px;overflow:hidden;width:100%;max-width:calc((100dvh - 290px)*16/9)}.prog i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.notes{display:flex;flex-direction:column;gap:10px;overflow:auto}.notes h2{font-size:1em;font-weight:600;display:flex;align-items:center;gap:8px}.notes h2 i{width:8px;height:8px;background:var(--blue);display:inline-block}
+.n{border-top:1px solid var(--line);padding-top:8px}.n small{display:block;font-weight:600;color:var(--mid);font-size:.82em}.n.p small{color:var(--hot)}.n.r small{color:var(--blue)}
+.film{display:flex;gap:var(--g);align-items:stretch}.film button{flex:1;min-width:0;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 8px;display:flex;gap:8px;align-items:center;font:inherit;font-size:.85em}.film button:hover{border-color:var(--ink)}.film button[aria-current=true]{border:2px solid var(--blue);padding:5px 7px}.film em{font-style:normal;font-weight:800;color:var(--mid)}.film button[aria-current=true] em{color:var(--blue)}.film span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hint{font-size:.85em;color:var(--mid);display:flex;gap:12px;align-items:center;white-space:nowrap}
+.ov{position:absolute;inset:0;background:#fff;z-index:5;padding:var(--g);display:none;grid-template-columns:repeat(3,1fr);gap:10px;align-content:start;overflow:auto}.ov.on{display:grid}.ov button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px;text-align:left;font:inherit;font-size:.85em}.ov button:hover{border-color:var(--ink)}.ov .t{aspect-ratio:16/9;background:var(--soft);border-radius:4px;display:grid;place-items:center;font-weight:800;color:var(--mid);margin-bottom:6px}
+.stack{display:none}
+@media(prefers-reduced-motion:reduce){.slide,.prog i{transition:none}}
+@media(max-width:899px),(max-height:559px){.page{height:auto;display:block}.page>*{margin-bottom:var(--g)}.main,.film,.hint,.prog,#ov{display:none}.stack{display:block}.stack article{margin-bottom:var(--g)}.stack .stage{max-width:none}.stack .slide{position:absolute}.stack .notes{margin-top:10px;overflow:visible}}
+</style></head><body>
+<main class="page">
+<div class="bar"><a href="#">← Back to dashboard</a><span class="mock">Mockup: slides and notes are placeholders</span><nav><a href="#">Projects</a><a href="#">Writing</a><a href="#">Contact</a></nav></div>
+<section class="box head" aria-labelledby="t"><div><span class="tag">Supply chain</span><h1 id="t">[Project title]</h1><small>[Year] · my role: [role] · client details anonymized</small></div>
+<div class="acts"><button class="btn" id="ov" type="button">Overview <small>Esc</small></button><button class="btn" id="cp" type="button">Copy link to this slide</button><span class="btn off" aria-disabled="true" title="PDF not available yet">PDF coming soon</span></div></section>
+<div class="main">
+<section class="box stagebox" id="sb" aria-label="Project deck" aria-roledescription="slide deck"><div class="stage" id="stage"><button class="zone l" tabindex="-1" aria-hidden="true"></button><button class="zone r" tabindex="-1" aria-hidden="true"></button></div><div class="prog" aria-hidden="true"><i id="pr"></i></div><div class="ov" id="ovl"></div></section>
+<aside class="box notes" id="notes" aria-labelledby="nh"></aside></div>
+<div class="film" id="film"><div class="hint"><span>← → keys</span><span>1 to 5</span></div></div>
+<noscript><p>This page needs JavaScript to show the deck. The slide notes are listed below.</p></noscript>
+<div class="stack" id="stack"></div>
+</main>
+<script>
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion: reduce)');
+const sq=(n,hot)=>`<div class="sqg" style="grid-template-columns:repeat(${Math.ceil(Math.sqrt(n*1.8))},1fr);width:36cqw;margin-top:auto">${Array.from({length:n},(_,i)=>`<i${hot(i)?' class="h"':''}></i>`).join('')}</div>`;
+const S=[
+{t:'Title',h:'[Project title]',k:'Slide 1 · Supply chain · [year]',body:()=>`<h2>[Project title]</h2><p class="lab">[One line: from the problem to the result]</p><div style="position:absolute;right:6cqw;bottom:5cqw">${sq(60,()=>false)}</div>`,n:[['Context','[Who the client was and what was at stake, in two lines.]',''],['My role','[Analyst, project manager, or both. What I owned.]',''],['Decision','[The first call I made and why.]','r']]},
+{t:'Problem',h:'[The problem, as one sentence]',k:'Slide 2 · Define',body:()=>`<h2>[The problem, as one sentence]</h2><div style="display:flex;gap:6cqw;align-items:flex-end;margin-top:3cqw"><div><div class="big">[99 of 356]</div><p style="font-size:2cqw;color:var(--mid);margin-top:1cqw">[orders broke the promise]</p></div>${sq(120,i=>i%4===1)}</div><p class="lab">Example data. Replace with the real number and definition.</p>`,n:[['Context','[The promise to the customer, e.g. delivery within 4 days.]','p'],['My role','[How I defined and agreed the problem.]',''],['Decision','[What we decided to measure first.]','r']]},
+{t:'Finding',h:'[The main cause, as a conclusion]',k:'Slide 3 · Measure and Analyze',body:()=>`<h2>[The main cause, as a conclusion]</h2><div style="margin-top:2.5cqw">${[['Supplier',14],['Warehouse',76,1],['Courier',16],['Customer',2]].map(([a,b,h])=>`<div class="brow${h?' hi':''}"><span>${a}</span><b style="width:${b}%"></b></div>`).join('')}</div><p class="lab">Example data. Replace with the real breakdown.</p>`,n:[['Context','[How the data was collected and cleaned.]',''],['My role','[The analysis I ran, and what I ruled out.]',''],['Decision','[Why we fixed this stage first.]','r']]},
+{t:'Output',h:'[The deliverable, in one line]',k:'Slide 4 · Improve',body:()=>`<h2>[The deliverable, in one line]</h2><div class="dash"><div style="grid-row:span 2">[Main chart]</div><div>[KPI]</div><div>[KPI]</div><div>[Table]</div><div>[Filter]</div></div><p class="lab">Replace with a screenshot of the real output.</p>`,n:[['What it is','[Dashboard, report, model, or SOP.]',''],['Who uses it','[Team and how often.]',''],['Decision it supports','[The call it helps make.]','r']]},
+{t:'Result',h:'[Result, and how it holds]',k:'Slide 5 · Control',body:()=>`<h2>[Result, and how it holds]</h2><div class="met"><div><b>[-x%]</b><span>[late orders]</span></div><div><b>[x days]</b><span>[faster]</span></div><div><b>[x hrs]</b><span>[saved per week]</span></div></div><p class="lab">[How it is kept: owner, weekly check, trigger for action.]</p>`,n:[['Result','[What changed, in numbers, and the period measured.]','r'],['My role','[How I handed it over and kept it running.]',''],['Lesson','[One thing I would do differently.]','']]}];
+let cur=0;const stage=$('stage');
+S.forEach((s,i)=>{const d=document.createElement('section');d.className='slide';d.id='s'+i;d.setAttribute('aria-roledescription','slide');d.setAttribute('aria-label',`${i+1} of ${S.length}: ${s.t}`);d.innerHTML=`<span class="ex">Example slide</span><span class="k">${s.k}</span>${s.body()}`;stage.append(d)});
+const notesHtml=i=>`<h2 id="nh"><i></i>My notes</h2>`+S[i].n.map(n=>`<div class="n ${n[2]}"><small>${n[0]}</small><p>${n[1]}</p></div>`).join('');
+$('film').insertAdjacentHTML('afterbegin',S.map((s,i)=>`<button type="button" data-i="${i}" aria-label="Slide ${i+1}: ${s.t}"><em>${i+1}</em><span>${s.t}</span></button>`).join(''));
+$('ovl').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}"><div class="t">${i+1}</div><b>${s.h}</b></button>`).join('');
+$('stack').innerHTML=S.map((s,i)=>`<article><div class="stage"><section class="slide on" style="position:absolute;opacity:1;visibility:visible"><span class="ex">Example slide</span><span class="k">${s.k}</span>${s.body()}</section></div><div class="box notes" style="margin-top:8px"><h2><i></i>My notes</h2>${S[i].n.map(n=>`<div class="n ${n[2]}"><small>${n[0]}</small><p>${n[1]}</p></div>`).join('')}</div></article>`).join('');
+function show(i,hash=true){cur=(i+S.length)%S.length;[...stage.querySelectorAll('.slide')].forEach((s,k)=>{s.classList.toggle('on',k==cur);s.inert=k!=cur});[...$('film').querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-current',k==cur));$('notes').innerHTML=notesHtml(cur);$('pr').style.width=((cur+1)/S.length*100)+'%';if(hash)history.replaceState(null,'','#'+(cur+1))}
+$('film').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+$('ovl').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);ovl(false)}};
+const ovl=on=>$('ovl').classList.toggle('on',on===undefined?!$('ovl').classList.contains('on'):on);$('ov').onclick=()=>ovl();
+stage.querySelector('.zone.l').onclick=()=>show(cur-1);stage.querySelector('.zone.r').onclick=()=>show(cur+1);
+document.addEventListener('keydown',e=>{if(e.target.matches?.('input,textarea'))return;if(e.key=='ArrowRight'){e.preventDefault();show(cur+1)}else if(e.key=='ArrowLeft'){e.preventDefault();show(cur-1)}else if(e.key=='Home')show(0);else if(e.key=='End')show(S.length-1);else if(e.key=='Escape')ovl();else if(/^[1-5]$/.test(e.key))show(+e.key-1)});
+$('cp').onclick=async()=>{const u=location.href.split('#')[0]+'#'+(cur+1);try{await navigator.clipboard.writeText(u);$('cp').textContent='Link copied'}catch{$('cp').textContent=u}setTimeout(()=>$('cp').textContent='Copy link to this slide',1800)};
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n>=1&&n<=S.length)show(n-1,false)});
+show(Math.min(S.length,Math.max(1,parseInt(location.hash.slice(1))||1))-1,false);
+</script></body></html>
