@@ -23,7 +23,6 @@
 - The story box always shows the label "simulated data". Placeholders are always visibly labelled.
 - Contrast: text 4.5:1, large text and non-text 3:1.
 - Verified viewports with no scroll and no overflow: 1280x720, 1366x650, 1440x860, 1920x1080.
-- Commit messages end with the line `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`.
 
 ## Review Focus
 

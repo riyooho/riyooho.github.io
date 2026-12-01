@@ -26,7 +26,6 @@
 - `prefers-reduced-motion: reduce`: slides change without a transition.
 - Contrast: text 4.5:1, large text and non-text 3:1.
 - Slides, notes, numbers, clients and anonymisation claims are real or visibly labelled placeholders. Test fixtures are never committed.
-- Commit messages end with the line `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`.
 
 ## Review Focus
 
