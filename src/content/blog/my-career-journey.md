@@ -11,31 +11,32 @@ featured: true
 lang: id
 ---
 
-Awalnya saya hanya menjalankan proses. Tapi semakin lama, saya sadar kalau proses yang sama tidak pernah benar-benar menyelesaikan masalah.
+Karier saya dimulai di sebuah gudang seluas 10.000 m². Waktu itu saya tidak menyangka justru dari tempat itulah saya jadi tertarik pada data.
 
-Dengan sengaja, ini menjadi tulisan pertama saya di blog ini. 
+Saya lulus kuliah tahun 2020, pas pandemi. Cari kerja di masa itu susah. Seperti banyak lulusan lain, saya menurunkan ekspektasi dan mengambil kesempatan yang ada. Kesempatan pertama datang dari operasional logistik.
 
-Berbicara soal perjalanan karir seseorang selalu menjadi hal yang menarik untuk didengar. Bagaimana mereka memulai, lika-likunya, hingga berada pada titik sekarang. Seringkali, jalannya terlihat selaras dengan impian atau jurusan yang ditempuh semasa kuliah. 
+Salah satu tugas saya adalah mengolah data pesanan dari marketplace supaya bisa langsung dipakai tim gudang untuk picking, packing, quality control, sampai handover. Saya memegang beberapa brand, dan satu batch pesanan bisa berisi sampai 10.000 order.
 
-Namun, tidak dengan saya. 
+Pekerjaannya itu-itu saja. Setiap batch masuk, saya tarik datanya, olah, rapikan formatnya, lalu pastikan semuanya siap dipakai tim operasional. Satu batch makan waktu 30 menit sampai satu jam.
 
-Sebagai lulusan covid 2020 ini, realitanya cukup berbeda. Bukan soal menyalahkan kondisi, tapi memang saat itu peluang terasa jauh lebih sempit. Hingga akhirnya, saya memulai dari sebuah gudang berukuran sekitar 10.000 sqm.
+Awalnya saya terima saja, toh memang itu pekerjaannya. Tapi makin sering mengulang langkah yang sama, saya makin kepikiran: pasti ada cara yang lebih cepat.
 
-Seiring waktu, pekerjaan mulai terasa seperti pola yang berulang: tarik data, olah data, kirim ke rekan kerja, dokumentasi, lalu ulang lagi. Semua berjalan, tapi terasa ada yang kurang tepat.
+Waktu itu belum ada AI yang bisa diandalkan untuk pekerjaan sehari-hari seperti sekarang. Jadi saya cari jalan sendiri dan mulai belajar VBA (Visual Basic for Applications). Latar belakang programming saya minim. Yang saya mau cuma satu: berhenti mengerjakan hal yang sama secara manual.
 
-Saya mulai bertanya dalam hati:
-“Kenapa rasanya seperti ini terus?”
+Setelah belajar dan coba-coba, otomasinya jadi. Proses yang tadinya 30 sampai 60 menit sekarang selesai dengan satu klik.
 
-Tanpa benar-benar sadar di awal, saya mulai mengotomasi pekerjaan saya sendiri. Hal-hal kecil, yang awalnya hanya untuk mempermudah, lama-lama menjadi kebiasaan. Kemudian berkembang hingga saya membantu rekan kerja melakukan hal yang sama, dan mulai mencoba menjelaskan data yang kami lihat. Bukan hanya apa yang terjadi, tapi kenapa itu terjadi.
+Rasanya senang sekali. Pekerjaan memang jadi lebih cepat, tapi yang paling membekas adalah melihat sesuatu yang saya pelajari sendiri benar-benar menyelesaikan masalah di pekerjaan.
 
-Di titik itu, saya menyadari satu hal. Dan untuk pertama kalinya, saya menyampaikannya secara langsung ke atasan saya:
+Setelah itu saya makin sering mengutak-atik data. Rekan kerja mulai datang kalau butuh bantuan soal data atau ingin pekerjaannya lebih ringkas. Tanpa saya rencanakan, ternyata saya menikmatinya.
 
-saya ingin menjadi seorang analis.
+Suatu hari saya bilang ke atasan bahwa saya ingin jadi analis. Ternyata beliau sudah lama melihat ke arah itu. Beliau tahu saya senang mengolah data dan sering membantu rekan kerja yang kesulitan dengan data. Waktu saya akhirnya memutuskan resign, beliau malah mendukung dan mendorong saya untuk terus maju. Saya berterima kasih untuk itu. Dukungan seperti itu membuat langkah berikutnya terasa lebih ringan.
 
-Namun, realitanya tidak sesederhana itu. Menjadi analis bukan hanya soal mengolah data, atau membuat otomasi. Yang lebih sulit adalah bagaimana mengubah data menjadi sesuatu yang bisa dipahami menjadi cerita yang jelas, dan pada akhirnya, berdampak. Karena data, tanpa arah berpikir yang tepat, hanya akan berhenti sebagai angka.
+Pindah ke dunia analisis membuat saya sadar betapa banyak yang belum saya tahu.
 
-Di era AI saat ini, peran analis sering dianggap akan tergantikan. Saya melihatnya berbeda. Justru ini menjadi momen untuk naik level bukan hanya menggunakan tools, tapi mengasah cara berpikir. Mengelaborasi informasi, menghubungkan konteks, dan memanfaatkan data.
+Di gudang, tugas saya mengolah data, membuat otomasi, dan memastikan datanya bisa dipakai operasional. Sebagai analis, pertanyaannya bergeser. Data yang rapi belum tentu menjawab apa-apa. Saya harus paham dulu masalahnya apa dan data mana yang relevan, lalu menyampaikan temuannya supaya orang lain bisa mengambil keputusan. Menguasai tools ternyata baru separuh pekerjaan.
 
-Karena pada akhirnya,
-bukan tools yang membedakan.
-Tapi bagaimana kita memberikan makna di balik setiap data yang kita olah.
+Di saat yang sama, AI berkembang cepat. Banyak pekerjaan teknis yang dulu makan waktu sekarang bisa dibantu AI. Buat saya, ini justru alasan untuk belajar lebih banyak. Kalau mengolah data makin gampang, yang makin dibutuhkan adalah orang yang paham konteksnya dan tahu bagian mana yang penting.
+
+Semuanya berawal dari hal kecil: saya tidak mau mengerjakan hal yang sama berulang-ulang. Dulu saya cuma ingin pesanan marketplace lebih cepat diolah untuk tim gudang. Sekarang saya lebih penasaran bagaimana data bisa membantu melihat sebuah masalah dengan lebih jernih.
+
+Ke mana arahnya nanti, saya belum tahu. Masih banyak yang mau saya pelajari, dan pasti ada juga yang harus saya pelajari ulang.
