@@ -14,11 +14,11 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { Content } = await project.render();
 const { title, category, description, stack, metrics, demo, year, role, anonymized, slides, pdf } = project.data;
 const meta = metaLine({ year, role, anonymized });
 const shownMetrics = metrics.filter((m) => m.value && m.label);
 const hasDeck = Boolean(slides?.length);
+const { Content } = hasDeck ? { Content: null } : await project.render(); // the markdown body is unused when there is a deck
 ---
 
 <DetailLayout title={`${title} | Case study | Wahyu Satrio Nugroho`} description={description} type="article">

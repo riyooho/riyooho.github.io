@@ -1,4 +1,4 @@
-import { fit, reducedMotion } from './canvas.js';
+import { fit, reducedMotion, watchReducedMotion } from './canvas.js';
 import { createTimer } from './timer.js';
 
 const SLIDE_MS = 6000;
@@ -21,6 +21,7 @@ export function initCarousel(box) {
   const pad = (n) => String(n).padStart(2, '0');
   let index = 0;
   const timer = createTimer({ duration: SLIDE_MS, enabled: !reducedMotion() });
+  watchReducedMotion((reduce) => timer.setEnabled(!reduce));
 
   const say = box.querySelector('#say-proj');
 

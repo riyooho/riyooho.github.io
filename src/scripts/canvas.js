@@ -2,7 +2,12 @@
 
 export const ease = (k) => 1 - Math.pow(1 - k, 3);
 
-export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const REDUCED = '(prefers-reduced-motion: reduce)';
+
+export const reducedMotion = () => matchMedia(REDUCED).matches;
+
+/** Calls `callback(true|false)` when the visitor changes the setting while the page is open. */
+export const watchReducedMotion = (callback) => matchMedia(REDUCED).addEventListener('change', (e) => callback(e.matches));
 
 /** Sizes a canvas to its CSS size at device pixel ratio. @returns {[CanvasRenderingContext2D, number, number]} */
 export function fit(canvas) {
