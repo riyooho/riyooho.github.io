@@ -1,0 +1,1 @@
+function s(a){const r=[...a.querySelectorAll("[data-filter]")],l=[...a.querySelectorAll("[data-category]")];r.forEach(e=>e.addEventListener("click",()=>{const i=e.dataset.filter;r.forEach(t=>t.setAttribute("aria-pressed",String(t===e))),l.forEach(t=>t.hidden=i!=="All"&&t.dataset.category!==i)}))}export{s as i};

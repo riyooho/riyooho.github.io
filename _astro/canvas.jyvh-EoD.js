@@ -1,0 +1,1 @@
+const d=t=>1-Math.pow(1-t,3),n="(prefers-reduced-motion: reduce)",s=()=>matchMedia(n).matches,h=t=>matchMedia(n).addEventListener("change",e=>t(e.matches));function r(t){const e=devicePixelRatio||1,o=t.clientWidth,c=t.clientHeight;t.width=o*e,t.height=c*e;const i=t.getContext("2d");return i.setTransform(e,0,0,e,0,0),[i,o,c]}export{d as e,r as f,s as r,h as w};
