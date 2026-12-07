@@ -106,3 +106,18 @@ test('deck pages have a main landmark around the deck', () => {
   const page = read('../pages/projects/[slug].astro');
   assert.match(page, /<main[^>]*>\s*<DeckViewer/);
 });
+
+test('the writing and projects lists use the detail frame, not the old navbar and footer', () => {
+  for (const file of ['blog/index.astro', 'projects/index.astro']) {
+    const page = read(`../pages/${file}`);
+    assert.ok(page.includes('DetailLayout') && page.includes('PageBar'), `${file} is not on the detail frame`);
+    assert.ok(!/Navbar|Footer|BaseLayout/.test(page), `${file} still uses the old template`);
+    assert.ok(page.includes('categories.length > 1'), `${file}: the filter only makes sense with 2 or more categories`);
+    assert.ok(/href=\{`\/(blog|projects)\/\$\{[a-z.]+slug\}\/`\}/.test(page), `${file}: item links end with a slash`);
+  }
+});
+
+test('a filtered-out list item is really hidden', () => {
+  const css = read('../styles/detail.css');
+  assert.ok(css.includes('.list [hidden]{display:none}'));
+});

@@ -90,3 +90,17 @@
 }
 /* after the viewer rules, so it wins at equal specificity */
 @media (prefers-reduced-motion:reduce){html.js .slide,html.js .prog i,.slide,.prog i{transition:none}}
+/* list pages (writing, projects) */
+.listing{display:grid;gap:var(--g);align-content:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.btn[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:var(--g)}
+.list.cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.list [hidden]{display:none}
+.item{display:grid;gap:8px;align-content:start;text-decoration:none;color:inherit;height:100%}
+.item:hover{border-color:var(--ink)}
+.item h2{font-size:clamp(18px,1.6vw,26px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0;overflow-wrap:anywhere}
+.item p{margin:0;color:var(--mid);overflow-wrap:anywhere}
+.item .facts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.9em;color:var(--mid)}
+.item .facts b{color:var(--blue);font-weight:800}
+.meta-line{color:var(--mid)}
