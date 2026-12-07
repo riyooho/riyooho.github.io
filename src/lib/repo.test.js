@@ -5,13 +5,6 @@ import { existsSync, readFileSync } from 'node:fs';
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 
-test('content never starts hidden unless JavaScript has marked the page', () => {
-  const css = read('src/styles/global.css');
-  assert.ok(css.includes('.js [data-animate]'));
-  assert.ok(!/(^|\n)\s*\[data-animate\]\s*\{/.test(css), 'a bare [data-animate] rule hides content without JavaScript');
-  assert.ok(read('src/layouts/BaseLayout.astro').includes("classList.add('js')"));
-});
-
 test('the deploy workflow also checks pull requests and deploys only from a push', () => {
   const workflow = read('.github/workflows/deploy.yml');
   assert.ok(workflow.includes('pull_request'));
@@ -31,13 +24,6 @@ test('the head points only at files that exist', () => {
   assert.ok(!head.includes('@yourhandle'), 'placeholder Twitter handle');
 });
 
-test('the contact form survives a network error and promises no reply time', () => {
-  const page = read('src/pages/contact/index.astro');
-  assert.ok(/try\s*\{[\s\S]*await fetch/.test(page));
-  assert.ok(!page.includes('within 24 hours'));
-  assert.ok(!page.includes('—'), 'no em dash in visible copy');
-});
-
 test('no stray empty files, and package.json says which Node it needs', () => {
   assert.ok(!existsSync(new URL('src/index.astro.txt', root)));
   const pkg = JSON.parse(read('package.json'));
@@ -48,4 +34,18 @@ test('no stray empty files, and package.json says which Node it needs', () => {
 test('the project page renders markdown only when there is no deck', () => {
   const page = read('src/pages/projects/[slug].astro');
   assert.ok(!/const \{ Content \} = await project\.render\(\);/.test(page));
+});
+
+test('the contact page and the old template are gone', () => {
+  for (const p of ['src/pages/contact/index.astro', 'src/components/Navbar.astro', 'src/components/Footer.astro', 'src/layouts/BaseLayout.astro', 'src/styles/global.css', 'tailwind.config.mjs']) {
+    assert.ok(!existsSync(new URL(p, root)), `${p} should be deleted`);
+  }
+  const deps = JSON.parse(read('package.json')).dependencies;
+  assert.ok(!('tailwindcss' in deps) && !('@astrojs/tailwind' in deps));
+});
+
+test('nothing links to the removed contact page', () => {
+  for (const p of ['src/components/PageBar.astro', 'src/pages/projects/[slug].astro', 'src/components/ProfileBox.astro']) {
+    assert.ok(!read(p).includes('/contact'), `${p} still links to /contact`);
+  }
 });

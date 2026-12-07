@@ -8,7 +8,6 @@ Personal site of Wahyu Satrio Nugroho: a one-screen dashboard home page, article
 
 - Astro 4 (static output), content collections for articles and projects
 - Plain CSS (`src/styles/dashboard.css`, `src/styles/detail.css`) and small vanilla JS modules in `src/scripts/`
-- Tailwind 3 only for the three older pages (blog list, project list, contact)
 - Tests with Node's built-in runner (`node --test`)
 - Deployed to GitHub Pages by GitHub Actions (`.github/workflows/deploy.yml`)
 

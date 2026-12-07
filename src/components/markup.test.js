@@ -36,9 +36,9 @@ test('a long project description cannot push the case study line out of the slid
   assert.match(body('.sl .meta'), /-webkit-line-clamp:2/);
 });
 
-test('the detail frame links home, projects, writing and contact and has no live region', () => {
+test('the detail frame links home, projects, writing and email and has no live region', () => {
   const bar = read('./PageBar.astro');
-  for (const href of ['href="/"', 'href="/projects/"', 'href="/blog/"', 'href="/contact/"']) {
+  for (const href of ['href="/"', 'href="/projects/"', 'href="/blog/"', 'href="mailto:riyonugroho@outlook.com"']) {
     assert.ok(bar.includes(href), `PageBar is missing ${href}`);
   }
   assert.ok(!bar.includes('aria-live'));
