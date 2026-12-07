@@ -22,8 +22,9 @@ interface Props {
   <body>
     <slot />
 
-    <!-- Scroll Animation -->
+    <!-- Scroll Animation: content is only hidden once this script has marked the page -->
     <script is:inline>
+      document.documentElement.classList.add('js');
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {

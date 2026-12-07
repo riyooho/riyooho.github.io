@@ -62,11 +62,11 @@
 
   /* ---------- Scroll Animation ---------- */
 
-  [data-animate] {
+  .js [data-animate] {
     @apply opacity-0 translate-y-5 transition-all duration-700;
   }
 
-  [data-animate].in-view {
+  .js [data-animate].in-view {
     @apply opacity-100 translate-y-0;
   }
 

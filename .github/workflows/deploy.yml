@@ -3,6 +3,8 @@ name: Deploy Astro to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
     
 permissions:
   contents: write
@@ -30,10 +32,9 @@ jobs:
         run: npm run build
 
       - name: Deploy
+        if: github.event_name == 'push'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
-      
-      - name: Show debug logs
-        run: npm run build -- --verbose
+

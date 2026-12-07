@@ -20,7 +20,7 @@ import Footer from '../../components/Footer.astro';
           <span class="text-accent-soft">remarkable.</span>
         </h2>
         <p class="font-body text-base text-paper/60 leading-relaxed max-w-sm mb-10">
-          Whether you need to untangle a messy supply chain, build a dashboard your team will actually use, or just want to talk data and operations — I'm here.
+          Whether you need to untangle a messy supply chain, build a dashboard your team will actually use, or just want to talk data and operations, I'm here.
         </p>
 
         <!-- Direct email -->
@@ -144,18 +144,23 @@ import Footer from '../../components/Footer.astro';
     e.preventDefault();
     if (btnText) btnText.textContent = 'Sending…';
 
-    const data = new FormData(form);
-    const response = await fetch(form.action, {
-      method: 'POST',
-      body: data,
-      headers: { Accept: 'application/json' },
-    });
+    let sent = false;
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      sent = response.ok;
+    } catch {
+      // blocked or offline: fall through to the error message below
+    }
 
-    if (response.ok) {
+    if (sent) {
       form.reset();
       if (btnText) btnText.textContent = 'Send Message';
       if (statusMsg) {
-        statusMsg.textContent = '✓ Message sent! I\'ll get back to you within 24 hours.';
+        statusMsg.textContent = '✓ Message sent. Thank you.';
         statusMsg.className = 'text-center font-display text-sm text-accent-soft';
       }
     } else {

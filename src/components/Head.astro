@@ -1,4 +1,6 @@
 ---
+import { safeJson } from '../lib/json.js';
+
 interface Props {
   title?: string;
   description?: string;
@@ -11,8 +13,7 @@ const SITE = {
   name: 'Wahyu Satrio Nugroho',
   url: 'https://riyooho.github.io',
   author: 'Wahyu Satrio Nugroho',
-  twitter: '@yourhandle', // ← fill this
-  defaultImage: '/images/og-default.jpg',
+  defaultImage: '/images/me-crop.jpg',
 };
 
 const {
@@ -53,7 +54,6 @@ const seo = {
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:creator" content={SITE.twitter} />
     <meta name="twitter:title" content={seo.title} />
     <meta name="twitter:description" content={seo.description} />
     <meta name="twitter:image" content={seo.image} />
@@ -61,7 +61,7 @@ const seo = {
     <!-- Schema -->
     <script
       type="application/ld+json"
-      set:html={JSON.stringify({
+      set:html={safeJson({
         '@context': 'https://schema.org',
         '@type': 'Person',
         name: SITE.name,
@@ -74,13 +74,6 @@ const seo = {
         ],
       })}
     />
-
-    <!-- Icons -->
-    <link rel="icon" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-    <!-- Sitemap -->
-    <link rel="sitemap" href="/sitemap-index.xml" />
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-G6Y8ZVDVRS"></script>

@@ -1,160 +1,77 @@
-# Personal Landing Page
+# riyooho.github.io
 
-> A fast, minimalist personal portfolio and blog built with **Astro** + **Tailwind CSS**, deployed on **GitHub Pages**.
+Personal site of Wahyu Satrio Nugroho: a one-screen dashboard home page, articles, and project case studies shown as slide decks. Live at https://riyooho.github.io.
 
-[![Deploy](https://github.com/yourusername/personal-landing/actions/workflows/deploy.yml/badge.svg)](https://github.com/yourusername/personal-landing/actions/workflows/deploy.yml)
-[![Lighthouse](https://img.shields.io/badge/Lighthouse-98-brightgreen)](https://pagespeed.web.dev/)
+[![Deploy](https://github.com/riyooho/riyooho.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/riyooho/riyooho.github.io/actions/workflows/deploy.yml)
 
----
+## Stack
 
-## ✦ Features
+- Astro 4 (static output), content collections for articles and projects
+- Plain CSS (`src/styles/dashboard.css`, `src/styles/detail.css`) and small vanilla JS modules in `src/scripts/`
+- Tailwind 3 only for the three older pages (blog list, project list, contact)
+- Tests with Node's built-in runner (`node --test`)
+- Deployed to GitHub Pages by GitHub Actions (`.github/workflows/deploy.yml`)
 
-- **Zero runtime JS** — Astro ships no JS to the client by default
-- **Lighthouse 98+** — optimised for Core Web Vitals
-- **SEO-ready** — Meta tags, Open Graph, JSON-LD schema, sitemap
-- **Blog** — MDX-powered articles with reading time + syntax highlighting
-- **Portfolio** — Case study format with category filtering
-- **Contact form** — Formspree integration, no server required
-- **GitHub Pages** — Free hosting with automated CI/CD
-
----
-
-## 🗂 Directory Structure
+## Run it
 
 ```
-personal-landing/
-├── .github/
-│   └── workflows/
-│       └── deploy.yml          # CI/CD — auto deploy on push to main
-├── public/
-│   ├── favicon.svg
-│   ├── robots.txt
-│   └── images/                 # Static images (og-default.jpg, avatar.jpg)
-├── src/
-│   ├── components/
-│   │   ├── Navbar.astro
-│   │   ├── Hero.astro
-│   │   ├── About.astro
-│   │   ├── Portfolio.astro
-│   │   ├── Blog.astro
-│   │   ├── Contact.astro
-│   │   └── Footer.astro
-│   ├── layouts/
-│   │   └── BaseLayout.astro    # Head, meta tags, SEO
-│   ├── pages/
-│   │   ├── index.astro         # Homepage
-│   │   ├── blog/
-│   │   │   ├── index.astro     # Blog listing
-│   │   │   └── [slug].astro    # Article detail
-│   │   └── projects/
-│   │       └── [slug].astro    # Case study detail
-│   ├── content/
-│   │   ├── blog/               # Markdown articles
-│   │   └── projects/           # Markdown project data
-│   └── styles/
-│       └── global.css          # Tailwind + custom design tokens
-├── astro.config.mjs
-├── tailwind.config.mjs
-├── tsconfig.json
-└── package.json
+npm ci
+npm run dev       # local site at http://localhost:4321
+npm test          # unit tests and source checks
+npm run build     # static site into dist/
 ```
 
+Needs Node 20 or newer. Pull requests run the tests and the build. A push to `main` also deploys.
+
+## Add an article
+
+Create `src/content/blog/<slug>.md`:
+
+```
 ---
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Node.js 18+ 
-- npm 9+
-
-### Local Development
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/yourusername/personal-landing.git
-cd personal-landing
-
-# 2. Install dependencies
-npm install
-
-# 3. Start the dev server
-npm run dev
-# → http://localhost:4321
+title: "Article title"
+description: "One or two sentences."
+pubDate: 2026-05-01
+category: "Personal"
+tags: ["Career"]
+readingTime: 3
+featured: true     # shows it in "Selected writing" on the home page
+lang: en           # language of the text, for example id
+---
 ```
 
-### Build for Production
+## Add a project (case study)
 
-```bash
-npm run build      # outputs to ./dist
-npm run preview    # preview the built site locally
+Create `src/content/projects/<slug>.md`. A project can be plain text (the markdown body is the case study) or a slide deck:
+
+```
+---
+title: "Project title"
+category: "Supply chain"
+description: "One line: problem to result."
+stack: ["Excel", "SQL"]
+metrics:
+  - { label: "late orders", value: "-30%" }
+featured: true     # shows it in the Projects box on the home page
+year: 2025
+role: "analyst and project manager"
+anonymized: true   # only after client names, logos and sensitive numbers are removed
+pdf: "/decks/<slug>/deck.pdf"      # optional
+slides:            # 1 to 5 slides; when present, the markdown body is not shown
+  - image: "/decks/<slug>/slide-1.webp"   # 16:9, 1600 x 900, about 150 KB
+    alt: "What the slide shows, in one or two sentences"   # required
+    title: "Title"
+    notes:         # up to 3 per slide
+      - { label: "Context", text: "...", tone: "problem" }   # tone: problem or result, optional
+---
 ```
 
----
+Put the slide images in `public/decks/<slug>/`. Until a project is marked `featured`, the home page shows labelled placeholders.
 
-## ✏️ Personalisation Checklist
+## Check the layout
 
-### 1. Identity
-- [ ] `src/layouts/BaseLayout.astro` — Update `siteName`, `siteURL`, Twitter handle
-- [ ] `astro.config.mjs` — Set `site` to your GitHub Pages URL
-- [ ] `src/components/Navbar.astro` — Change the `YN` initials logo
-- [ ] `src/components/Footer.astro` — Update initials and name
+The home page must not scroll or overflow at 1280x720, 1366x650, 1440x860 and 1920x1080. `scripts/check-layout.js` is a console snippet that measures this; paste it in the browser console on the home page.
 
-### 2. Hero & About
-- [ ] `src/components/Hero.astro` — Name, headline, description, availability status
-- [ ] `src/components/About.astro` — Bio paragraphs, skills, experience entries
-- [ ] `public/images/avatar.jpg` — Add your photo (uncomment `<img>` in About.astro)
+## Design notes
 
-### 3. Portfolio
-- [ ] `src/components/Portfolio.astro` — Replace `projects` array with your work
-- [ ] `src/pages/projects/[slug].astro` — Add `getStaticPaths()` from content collection
-
-### 4. Blog
-- [ ] `src/content/blog/` — Add your `.md` or `.mdx` articles
-- [ ] `src/components/Blog.astro` — Hook up to `getCollection('blog')`
-- [ ] `src/pages/blog/[slug].astro` — Add `getStaticPaths()` + render `<Content />`
-
-### 5. Contact
-- [ ] `src/components/Contact.astro` — Replace `YOUR_FORM_ID` with your [Formspree](https://formspree.io) ID
-- [ ] Update email address and social links
-
-### 6. SEO
-- [ ] `public/images/og-default.jpg` — Add 1200×630 Open Graph image
-- [ ] `public/robots.txt` — Update sitemap URL
-
----
-
-## 🌐 Deployment — GitHub Pages
-
-### Automatic (Recommended)
-
-1. Push your code to the `main` branch of your GitHub repo.
-2. Go to **Settings → Pages → Source** and select **GitHub Actions**.
-3. Every push to `main` triggers a build + deploy automatically via `.github/workflows/deploy.yml`.
-
-### Manual
-
-```bash
-npm run build
-# Upload ./dist to your hosting provider
-```
-
----
-
-## 🎨 Design System
-
-| Token       | Value      | Usage                          |
-|-------------|------------|-------------------------------|
-| `ink`       | `#111010`  | Primary text, backgrounds     |
-| `paper`     | `#F5F2EC`  | Light backgrounds, text on dark |
-| `accent`    | `#C8552A`  | Highlight, CTAs, links        |
-| `muted`     | `#8A8580`  | Secondary text                |
-| `subtle`    | `#E8E4DC`  | Borders, dividers             |
-| `surface`   | `#FEFCF8`  | Page background               |
-
-**Fonts:** Syne (display/headings) + Lora (body) + JetBrains Mono (code)
-
----
-
-## 📄 License
-
-MIT — use freely, attribution appreciated.
+Specs and plans are in `docs/superpowers/` (`specs/` for the design, `plans/` for the build steps, `specs/assets/` for the prototypes).
